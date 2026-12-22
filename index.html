@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excuse Emergency Room</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚨</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+    <!-- DEFCON 1 CRITICAL MELTDOWN BANNER (90%+ PANIC) -->
+    <div id="defconBanner" class="defcon-banner hidden" role="alert">
+        🚨 DEFCON 1: CRITICAL ALIBI DETECTED (90%+ PANIC) — DEPLOY AT YOUR OWN RISK 🚨
+    </div>
+
+    <!-- LANDING / INTRO SPLASH SCREEN -->
+    <div id="landingOverlay" class="landing-overlay">
+        <div class="landing-card">
+            <div class="landing-icon">🚨</div>
+            <p class="landing-eyebrow">STUDENT SURVIVAL SYSTEM</p>
+            <h1 class="landing-title">EXCUSE EMERGENCY ROOM</h1>
+            <button id="startPortalBtn" class="start-portal-btn">⚡ START EXCUSES</button>
+        </div>
+    </div>
+
+    <!-- MAIN PORTAL (HIDDEN UNTIL START BUTTON IS CLICKED) -->
+    <div id="mainPortal" class="portal-hidden">
+
+        <!-- STICKY TOP NAVIGATION BAR -->
+        <div class="top-navbar">
+            <div class="navbar-inner">
+                <div class="navbar-top-row">
+                    <div class="brand">
+                        <span class="brand-icon">🚨</span>
+                        <span class="brand-name">EXCUSE EMERGENCY ROOM</span>
+                    </div>
+
+                    <!-- GROUPED TOP CONTROLS WITH CLEAR VISUAL SEPARATION -->
+                    <div class="top-controls">
+                        <div class="control-cluster tools-cluster">
+                            <button id="bossKeyBtn" class="icon-btn stealth-btn" title="Instant Study Camouflage (Press B twice)">🕵️ Boss Key</button>
+                            <button id="doctorOpenBtn" class="icon-btn tool-btn" title="Roast & Upgrade Your Own Excuse">🩺 Doctor</button>
+                            <button id="noiseOpenBtn" class="icon-btn tool-btn" title="Background Call Cover Noise Mixer">🎙️ Noise</button>
+                        </div>
+                        <span class="nav-divider" aria-hidden="true"></span>
+                        <div class="control-cluster prefs-cluster">
+                            <button id="bgModeBtn" class="icon-btn pref-btn" title="Switch 3D Background Mode">🌌 Galaxy</button>
+                            <button id="soundToggleBtn" class="icon-btn pref-btn" title="Toggle Sound">🔊 Sound: ON</button>
+                            <button id="themeToggleBtn" class="icon-btn pref-btn" title="Switch Theme">☀️ Light</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ALL 9 SITUATIONS WITH SPACED PILL SEPARATION -->
+                <nav class="situation-tabs" role="tablist" aria-label="Excuse Situations">
+                    <button class="situation-tab active" role="tab" aria-selected="true" data-category="all" data-icon="🚨" data-label="All Situations">
+                        All Situations
+                    </button>
+                    <button class="situation-tab" role="tab" aria-selected="false" data-category="assignment" data-icon="📚" data-label="Late Assignment (Teacher)">
+                        Assignment
+                    </button>
+                    <button class="situation-tab" role="tab" aria-selected="false" data-category="attendance" data-icon="🏫" data-label="Attendance Shortage (Teacher)">
+                        Attendance
+                    </button>
+                    <button class="situation-tab" role="tab" aria-selected="false" data-category="parents" data-icon="👨‍👩‍👧" data-label="Parents (Mom / Dad)">
+                        Parents
+                    </button>
+                    <button class="situation-tab" role="tab" aria-selected="false" data-category="friends" data-icon="🤝" data-label="Friends (Canceling Plans)">
+                        Friends
+                    </button>
+                    <button class="situation-tab" role="tab" aria-selected="false" data-category="partner" data-icon="❤️" data-label="Partner (BF / GF)">
+                        Partner
+                    </button>
+                    <button class="situation-tab" role="tab" aria-selected="false" data-category="wife" data-icon="💍" data-label="Wife / Spouse">
+                        Wife / Spouse
+                    </button>
+                    <button class="situation-tab" role="tab" aria-selected="false" data-category="boss" data-icon="💼" data-label="Boss / Work">
+                        Boss / Work
+                    </button>
+                    <button class="situation-tab" role="tab" aria-selected="false" data-category="general" data-icon="🆘" data-label="General Emergency">
+                        General
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <div class="container">
+
+            <header>
+                <p class="top-label">STUDENT SURVIVAL SYSTEM</p>
+                <h1>Emergency Excuse Portal</h1>
+                <p class="subtitle">
+                    <kbd>Space</kbd> Generate • <kbd>1</kbd>–<kbd>9</kbd> Tone • <kbd>M</kbd> Mashup • <kbd>R</kbd> Roulette • <kbd>F</kbd> Follow-Up • <kbd>C</kbd> Copy • <kbd>B</kbd><kbd>B</kbd> Boss Key
+                </p>
+            </header>
+
+            <main>
+
+                <!-- LEFT CARD: GENERATOR & SURVIVAL TOOLKIT -->
+                <section class="card">
+
+                    <div class="card-heading space-between">
+                        <div class="heading-left">
+                            <span class="icon" id="activeCategoryIcon">🚨</span>
+                            <div class="heading-text">
+                                <h2 id="activeCategoryTitle">All Situations</h2>
+                                <span class="category-badge" id="categoryCountBadge">0 excuses available</span>
+                            </div>
+                        </div>
+                        <button id="togglePersonalizeBtn" class="chip-btn" title="Customize names, delay time, and subject">
+                            ✏️ Personalize
+                        </button>
+                    </div>
+
+                    <!-- COLLAPSIBLE SMART PLACEHOLDERS -->
+                    <div id="personalizePanel" class="collapsible-panel hidden">
+                        <div class="personalize-grid">
+                            <input type="text" id="recipientInput" placeholder="Recipient (e.g. Prof. Sen, Maa)">
+                            <input type="text" id="timeInput" placeholder="Delay / ETA (e.g. 25 mins)">
+                            <input type="text" id="topicInput" placeholder="Subject / Plan (e.g. DBMS Lab)">
+                        </div>
+                        <div class="panel-footer">
+                            <span class="hint-text">Auto-injects into excuses, emails & broken files</span>
+                            <button id="clearPersonalizeBtn" class="text-link-btn">Clear</button>
+                        </div>
+                    </div>
+
+                    <!-- TONE BAR (SPACED 3x3 DECK) -->
+                    <div class="tone-group">
+                        <p class="small-heading">SELECT TONE (KEYS 1–9 FOR LIVE SWITCH)</p>
+                        <div class="tone-tabs" role="tablist" aria-label="Select Tone">
+                            <button class="tone-tab active" role="tab" aria-selected="true" data-tone="formal">Formal</button>
+                            <button class="tone-tab" role="tab" aria-selected="false" data-tone="casual">Casual</button>
+                            <button class="tone-tab" role="tab" aria-selected="false" data-tone="friend">Friend</button>
+                            <button class="tone-tab" role="tab" aria-selected="false" data-tone="genz">💀 Gen-Z</button>
+                            <button class="tone-tab" role="tab" aria-selected="false" data-tone="desi">🇮🇳 Desi</button>
+                            <button class="tone-tab" role="tab" aria-selected="false" data-tone="bollywood">🎬 Filmi</button>
+                            <button class="tone-tab" role="tab" aria-selected="false" data-tone="corporate">💼 Corporate</button>
+                            <button class="tone-tab" role="tab" aria-selected="false" data-tone="shakespeare">📜 Royal</button>
+                            <button class="tone-tab" role="tab" aria-selected="false" data-tone="romantic">🌹 Romantic</button>
+                        </div>
+                    </div>
+
+                    <!-- RESULT BOX -->
+                    <div class="result-box">
+                        <div class="result-header">
+                            <div class="result-badges">
+                                <p class="small-heading">YOUR GENERATED EXCUSE</p>
+                                <span id="battleTestedBadge" class="status-pill verified hidden">🏆 UNBREAKABLE ALIBI</span>
+                            </div>
+                            <button id="favBtn" class="star-btn" title="Save to Favorites" aria-label="Save to Favorites" disabled>☆</button>
+                        </div>
+                        <div id="cooldownWarning" class="cooldown-banner hidden"></div>
+                        <p id="excuseText" aria-live="polite">
+                            Click "Generate Excuse" to get an excuse for All Situations.
+                        </p>
+
+                        <!-- LIVE RECIPIENT REACTION SIMULATOR -->
+                        <div id="reactionBox" class="reaction-box hidden">
+                            <div class="reaction-meta">
+                                <span id="reactionSender" class="reaction-sender">Subject Professor 👨‍🏫</span>
+                                <span id="reactionStatus" class="reaction-status">typing...</span>
+                            </div>
+                            <p id="reactionText" class="reaction-text"></p>
+                        </div>
+                    </div>
+
+                    <!-- CLEARLY SEPARATED BUTTON ZONES -->
+                    <div class="button-group">
+
+                        <!-- ZONE 1: CREATE & ENHANCE -->
+                        <div class="btn-zone">
+                            <button id="generateBtn">⚡ GENERATE EXCUSE</button>
+                            <div class="enhance-row">
+                                <button id="mashupBtn" class="mashup-button" title="Combine 2 excuses into a 92%+ panic hybrid (Key: M)">
+                                    🎲 CHAOS MASHUP
+                                </button>
+                                <button id="rouletteBtn" class="roulette-button" title="Spin random Situation + Tone (Key: R)">
+                                    🎰 ROULETTE
+                                </button>
+                                <button id="followUpBtn" class="followup-button" title="Append a tone-matched clincher sentence (Key: F)" disabled>
+                                    ➕ ADD FOLLOW-UP
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ZONE 2: SEND & SHARE -->
+                        <div class="btn-zone zone-separated">
+                            <span class="zone-label">SEND & SHARE</span>
+                            <div class="action-row">
+                                <button id="copyBtn" class="secondary-button" disabled>📋 COPY</button>
+                                <button id="whatsappBtn" class="whatsapp-button" disabled>💬 WHATSAPP</button>
+                                <button id="emailBtn" class="email-button" disabled>✉️ EMAIL</button>
+                            </div>
+                        </div>
+
+                        <!-- ZONE 3: SURVIVAL ALIBI TOOLKIT -->
+                        <div class="btn-zone zone-separated">
+                            <span class="zone-label">ALIBI TOOLKIT</span>
+                            <div class="utility-row">
+                                <button id="proofBtn" class="proof-button" disabled>📸 FAKE PROOF</button>
+                                <button id="interrogateBtn" class="interrogate-button" disabled>⚖️ INTERROGATE</button>
+                                <div class="corrupt-combo">
+                                    <select id="corruptFormatSelect" aria-label="Broken File Format" title="Choose broken file format">
+                                        <option value="pdf">.PDF</option>
+                                        <option value="docx">.DOCX</option>
+                                        <option value="pptx">.PPTX</option>
+                                        <option value="zip">.ZIP</option>
+                                    </select>
+                                    <button id="corruptFileBtn" class="corrupt-button" title="Download a genuinely unreadable file to buy time">📄 BROKEN</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ZONE 4: EXPORT & RESET -->
+                        <div class="btn-zone zone-separated">
+                            <div class="bottom-utility-row">
+                                <button id="cardBtn" class="card-export-button" disabled>🖼️ SAVE ALIBI CARD</button>
+                                <button id="leaveLetterBtn" class="leave-letter-button" disabled>📝 LEAVE LETTER</button>
+                                <button id="resetBtn" class="reset-button">↺ RESET PORTAL</button>
+                                <button id="timelineBtn" class="timeline-button" disabled>⏳ ALIBI TIMELINE</button>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- CUSTOM EXCUSE CREATOR & MANAGER -->
+                    <div class="custom-excuse-box">
+                        <div class="custom-header-row">
+                            <p class="small-heading" id="customExcuseLabel">ADD YOUR OWN EXCUSE</p>
+                            <button id="toggleManageCustomBtn" class="text-link-btn">
+                                Manage (<span id="customCountBadge">0</span>)
+                            </button>
+                        </div>
+
+                        <div class="custom-inputs">
+                            <input type="text" id="customExcuseInput" placeholder="Main / Formal excuse...">
+                            <div class="input-row">
+                                <input type="text" id="customDesiInput" placeholder="Optional Desi / Gen-Z version...">
+                                <select id="customRiskSelect" aria-label="Custom Excuse Risk Level" title="Select Panic Tier">
+                                    <option value="safe">🟢 Safe</option>
+                                    <option value="medium" selected>🟡 Medium</option>
+                                    <option value="chaos">🔴 90%+ Chaos</option>
+                                </select>
+                                <button id="addExcuseBtn" class="add-button">＋ ADD</button>
+                            </div>
+                        </div>
+
+                        <div id="manageCustomPanel" class="collapsible-panel hidden">
+                            <div class="manage-toolbar">
+                                <button id="exportCustomBtn" class="chip-btn">⬇️ Export JSON</button>
+                                <button id="importCustomBtn" class="chip-btn">⬆️ Import JSON</button>
+                                <input type="file" id="importCustomFile" accept=".json" hidden>
+                            </div>
+                            <ul id="customListContainer" class="excuse-list compact-list">
+                                <li class="empty-state">No custom excuses saved yet.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- RIGHT CARD: PANIC METER, RISK FILTER & HISTORY -->
+                <section class="card" id="panicCard">
+                    <!-- UNLOCKABLE ACHIEVEMENT BADGES -->
+                    <div class="badges-section">
+                     <div class="badges-header">
+                     <p class="small-heading">🏆 ACHIEVEMENTS</p>
+                     <span id="badgeProgress" class="hint-text">0 / 4 Unlocked</span>
+                    </div>
+                <div id="badgesGrid" class="badges-grid"></div>
+                </div>
+
+
+                    <div class="card-heading space-between">
+                        <div class="heading-left">
+                            <span class="icon">⚡</span>
+                            <h2>Student Panic Meter</h2>
+                        </div>
+
+                        <!-- LIVE AUDIO VISUALIZER + STOP BUTTON -->
+                        <div id="audioStatusWidget" class="audio-widget hidden">
+                            <div class="eq-bars" aria-hidden="true">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                            <button id="stopAudioBtn" class="stop-audio-btn" title="Stop playing sound">⏹️ Stop</button>
+                        </div>
+                    </div>
+
+                    <!-- PANIC RISK FILTER PILLS -->
+                    <div class="risk-filter-group">
+                        <p class="small-heading">FILTER BY RISK LEVEL</p>
+                        <div class="risk-tabs" role="tablist" aria-label="Filter by Panic Risk">
+                            <button class="risk-tab active" data-risk="all">All Risk</button>
+                            <button class="risk-tab" data-risk="safe">🟢 Safe (<35%)</button>
+                            <button class="risk-tab" data-risk="medium">🟡 Medium</button>
+                            <button class="risk-tab" data-risk="chaos">🔴 71%+ Chaos</button>
+                        </div>
+                    </div>
+
+                    <div class="stats-row">
+                        <div>
+                            <p class="small-heading">PANIC LEVEL</p>
+                            <div class="panic-number">
+                                <span id="panicLevel">0</span>%
+                            </div>
+                        </div>
+                        <div>
+                            <p class="small-heading">BELIEVABILITY</p>
+                            <div class="believability-number">
+                                <span id="believabilityLevel">100</span>%
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meter-background">
+                        <div id="panicBar"></div>
+                    </div>
+
+                    <p id="panicMessage" aria-live="polite">
+                        You are safe. Relax!
+                    </p>
+
+                    <!-- SURVIVAL RANK & DEPLOYMENT STATS -->
+                    <div class="rank-banner">
+                        <div class="rank-item">
+                            <span class="rank-label">RANK</span>
+                            <span id="survivalRank" class="rank-value">🪖 Rookie</span>
+                        </div>
+                        <div class="rank-item">
+                            <span class="rank-label">DEPLOYED</span>
+                            <span id="deployedCount" class="rank-value">0</span>
+                        </div>
+                        <div class="rank-item">
+                            <span class="rank-label">AVG BELIEVABILITY</span>
+                            <span id="avgBelievability" class="rank-value">--</span>
+                        </div>
+                    </div>
+
+                    <div class="history-section">
+                        <div class="tabs">
+                            <button id="historyTab" class="tab-btn active">Recent History</button>
+                            <button id="favoritesTab" class="tab-btn">⭐ Favorites (<span id="favCount">0</span>)</button>
+                        </div>
+                        <ul id="listContainer" class="excuse-list">
+                            <li class="empty-state">No excuses generated yet.</li>
+                        </ul>
+                    </div>
+
+                </section>
+
+            </main>
+
+            <footer>
+                <p>Made for students, by students.</p>
+                <p class="footer-small">
+                    EXCUSE EMERGENCY ROOM - 2026
+                </p>
+            </footer>
+
+        </div>
+    </div> <!-- END #mainPortal -->
+
+    <!-- FAKE ALIBI PROOF MODAL -->
+    <div id="proofModal" class="proof-modal hidden" role="dialog" aria-modal="true" aria-label="Fake Alibi Proof">
+        <div id="proofHeaderBar" class="proof-toolbar">
+            <div class="proof-switcher">
+                <button class="proof-type-btn active" data-proof="windows">💻 OS Update</button>
+                <button class="proof-type-btn" data-proof="bsod">🟦 Windows BSOD</button>
+                <button class="proof-type-btn" data-proof="wifi">📡 WiFi Error</button>
+                <button class="proof-type-btn" data-proof="isp">🎫 ISP Ticket</button>
+                <button class="proof-type-btn" data-proof="battery">🪫 1% Battery</button>
+                <button class="proof-type-btn" data-proof="traffic">🚦 Heavy Traffic</button>
+                <button class="proof-type-btn" data-proof="chat">💬 Fake Chat</button>
+            </div>
+            <div class="proof-actions">
+                <button id="screenshotModeBtn" class="chip-btn">👁️ Screenshot Mode</button>
+                <button id="closeProofBtn" class="close-proof-btn" aria-label="Close Proof">✕</button>
+            </div>
+        </div>
+        <div id="proofContent" class="proof-canvas-area" title="Click anywhere in Screenshot Mode to show controls"></div>
+    </div>
+
+    <!-- 3-ROUND CROSS-EXAMINATION SURVIVAL MINI-GAME MODAL -->
+    <div id="interrogateModal" class="overlay-modal hidden" role="dialog" aria-modal="true" aria-label="Cross Examination Mini-Game">
+        <div class="modal-box interrogate-box">
+            <div class="modal-header">
+                <div>
+                    <h3>⚖️ Cross-Examination</h3>
+                    <span id="interrogateRoundLabel" class="round-sub">Round 1 of 3</span>
+                </div>
+                <span id="interrogateTimerBadge" class="timer-pill">⏱️ 10s</span>
+            </div>
+            <div class="chat-bubble incoming">
+                <span class="chat-sender" id="interrogatorName">Suspicious Recipient</span>
+                <p id="interrogationQuestion">Loading question...</p>
+            </div>
+            <div id="interrogationChoices" class="choice-stack"></div>
+            <div id="interrogationResult" class="interrogation-result hidden"></div>
+            <div class="interrogate-footer">
+                <button id="nextRoundBtn" class="whatsapp-button solid-cta hidden">NEXT QUESTION ➡️</button>
+                <button id="closeInterrogateBtn" class="reset-button">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CALL COVER AMBIENT NOISE MIXER MODAL (6 COVER TRACKS) -->
+    <div id="noiseModal" class="overlay-modal hidden" role="dialog" aria-modal="true" aria-label="Call Cover Noise Mixer">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>🎙️ Call Cover Noise Mixer</h3>
+                <button id="closeNoiseBtn" class="close-mini-btn" aria-label="Close">✕</button>
+            </div>
+            <p class="modal-sub">Play background noise near your phone mic while delivering an excuse on a call.</p>
+            <div class="noise-grid">
+                <button class="noise-pad" data-noise="static">
+                    <span class="noise-icon">📡</span>
+                    <strong>Bad Network Static</strong>
+                    <small>Choppy signal glitch</small>
+                </button>
+                <button class="noise-pad" data-noise="rain">
+                    <span class="noise-icon">🌧️</span>
+                    <strong>Heavy Rain / Wind</strong>
+                    <small>Commute storm cover</small>
+                </button>
+                <button class="noise-pad" data-noise="drill">
+                    <span class="noise-icon">🚧</span>
+                    <strong>Neighbor Drilling</strong>
+                    <small>Stay-on-mute cover</small>
+                </button>
+                <button class="noise-pad" data-noise="traffic">
+                    <span class="noise-icon">🚗</span>
+                    <strong>Heavy Traffic</strong>
+                    <small>Engine rumble + horns</small>
+                </button>
+                <button class="noise-pad" data-noise="train">
+                    <span class="noise-icon">🚆</span>
+                    <strong>Local Train</strong>
+                    <small>Track clack + rumble</small>
+                </button>
+                <button class="noise-pad" data-noise="crowd">
+                    <span class="noise-icon">👥</span>
+                    <strong>Crowded Market</strong>
+                    <small>Busy public chatter</small>
+                </button>
+            </div>
+            <div class="noise-volume-row">
+                <label class="small-heading" for="noiseVolumeSlider">MIXER VOLUME</label>
+                <input type="range" id="noiseVolumeSlider" min="0.05" max="1" step="0.05" value="0.45">
+            </div>
+            <button id="stopAllNoiseBtn" class="proof-button solid-danger">⏹️ STOP ALL COVER NOISE</button>
+        </div>
+    </div>
+
+    <!-- EXCUSE DOCTOR (ROAST & UPGRADE) MODAL -->
+    <div id="doctorModal" class="overlay-modal hidden" role="dialog" aria-modal="true" aria-label="Excuse Doctor">
+        <div class="modal-box doctor-box">
+            <div class="modal-header">
+                <h3>🩺 Excuse Doctor (Roast & Upgrade)</h3>
+                <button id="closeDoctorBtn" class="close-mini-btn" aria-label="Close">✕</button>
+            </div>
+            <p class="modal-sub">Type your real excuse below. Get an instant cliché diagnosis, roast, and upgraded rewrites.</p>
+            <textarea id="doctorInput" rows="3" placeholder="e.g. Sir I got stuck in traffic and my WiFi was down..."></textarea>
+            <button id="analyzeExcuseBtn" class="followup-button">🔬 DIAGNOSE & UPGRADE</button>
+            <div id="doctorOutput" class="doctor-output hidden">
+                <div class="doctor-score-row">
+                    <span id="doctorScorePill" class="status-pill">Score: --/100</span>
+                    <span id="doctorClicheTag" class="hint-text"></span>
+                </div>
+                <p id="doctorRoastText" class="roast-quote"></p>
+                <div class="rewrite-list">
+                    <div class="rewrite-item">
+                        <span class="small-heading">FORMAL UPGRADE</span>
+                        <p id="doctorFormal"></p>
+                    </div>
+                    <div class="rewrite-item">
+                        <span class="small-heading">💀 GEN-Z UPGRADE</span>
+                        <p id="doctorGenz"></p>
+                    </div>
+                    <div class="rewrite-item">
+                        <span class="small-heading">🇮🇳 DESI UPGRADE</span>
+                        <p id="doctorDesi"></p>
+                    </div>
+                </div>
+                <button id="loadDoctorExcuseBtn" class="whatsapp-button solid-cta">⚡ LOAD UPGRADE INTO PORTAL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOSS KEY: INSTANT STUDY CAMOUFLAGE OVERLAY -->
+    <div id="bossKeyOverlay" class="boss-overlay hidden" role="dialog" aria-modal="true" aria-label="DSA Lecture Notes">
+        <div class="boss-topbar">
+            <span>CS-301 • Data Structures & Algorithms — Lecture 14: Balanced Binary Search Trees</span>
+            <button id="exitBossKeyBtn" class="boss-exit-btn">Exit Notes (Esc)</button>
+        </div>
+        <article class="boss-doc">
+            <h1>Lecture 14: AVL Trees & Asymptotic Time Complexity</h1>
+            <p class="boss-meta">Department of Computer Science & Engineering • Semester III Notes</p>
+            <h2>1. Balance Factor Invariant</h2>
+            <p>
+                An AVL tree is a self-balancing Binary Search Tree (BST) where the height difference between the left and right subtrees of any node <em>v</em>, defined as <code>BF(v) = height(left) - height(right)</code>, remains strictly within <code>{-1, 0, +1}</code>. Maintaining this invariant guarantees <code>O(log n)</code> worst-case complexity for search, insertion, and deletion operations.
+            </p>
+            <h2>2. Right Rotation Pseudocode</h2>
+            <pre><code>function rightRotate(Node y) {
+    Node x = y.left;
+    Node T2 = x.right;
+
+    // Perform rotation
+    x.right = y;
+    y.left = T2;
+
+    // Update heights
+    y.height = Math.max(height(y.left), height(y.right)) + 1;
+    x.height = Math.max(height(x.left), height(x.right)) + 1;
+
+    return x; // New root of subtree
+}</code></pre>
+            <h2>3. Complexity Comparison</h2>
+            <table class="boss-table">
+                <thead>
+                    <tr>
+                        <th>Operation</th>
+                        <th>Unbalanced BST (Worst)</th>
+                        <th>AVL Tree (Worst)</th>
+                        <th>Red-Black Tree (Worst)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Search</td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+                    <tr><td>Insert</td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+                    <tr><td>Delete</td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+                </tbody>
+            </table>
+        </article>
+    </div>
+
+    <!-- 1-CLICK FORMAL LEAVE LETTER MODAL -->
+    <div id="leaveLetterModal" class="overlay-modal hidden" role="dialog" aria-modal="true" aria-label="Formal Leave Letter Generator">
+        <div class="modal-box letter-modal-box">
+            <div class="modal-header">
+                <h3>📝 Formal Leave Application</h3>
+                <button id="closeLeaveLetterBtn" class="close-mini-btn" aria-label="Close">✕</button>
+            </div>
+            <p class="modal-sub">Auto-converts your current excuse into a clean college/office application. Click any text on the paper to edit.</p>
+            <div class="letter-inputs">
+                <input type="text" id="letterStudentName" placeholder="Your Name (e.g. Rahul Sharma)">
+                <input type="text" id="letterRollNo" placeholder="Roll No. / ID (e.g. CSE-2026-042)">
+                <input type="text" id="letterDept" placeholder="Dept / Class (e.g. B.Tech CSE, Sem II)">
+            </div>
+            <div id="letterPaper" class="letter-paper" contenteditable="true" spellcheck="false"></div>
+            <div class="letter-actions">
+                <button id="copyLeaveLetterBtn" class="whatsapp-button solid-cta">📋 COPY LETTER</button>
+                <button id="printLeaveLetterBtn" class="followup-button">🖨️ PRINT / SAVE PDF</button>
+            </div>
+        </div>
+    </div>
+    <!-- 3-STAGE ALIBI TIMELINE MODAL -->
+<div id="timelineModal" class="overlay-modal hidden" role="dialog" aria-modal="true" aria-label="3-Stage Alibi Timeline">
+    <div class="modal-box timeline-modal-box">
+        <div class="modal-header">
+            <h3>⏳ 3-Stage Alibi Timeline</h3>
+            <button id="closeTimelineBtn" class="close-mini-btn" aria-label="Close">✕</button>
+        </div>
+        <p class="modal-sub">Keep your story consistent over time. Copy each stage as the clock ticks.</p>
+        <div id="timelineSteps" class="timeline-steps"></div>
+        <button id="copyFullTimelineBtn" class="whatsapp-button solid-cta">📋 COPY FULL 3-STAGE SCRIPT</button>
+    </div>
+</div>
+
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Three.js for Interactive 3D Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
